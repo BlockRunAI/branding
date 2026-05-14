@@ -156,9 +156,19 @@ def export_wordmarks():
             print(f"Warning: {svg_path} not found")
             continue
 
-        print(f"\n{variant.upper()} wordmark:")
+        # Read the SVG's intrinsic viewBox so we preserve its aspect ratio
+        import re
+        svg_text = svg_path.read_text()
+        m = re.search(r'viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"', svg_text)
+        if m:
+            vb_w, vb_h = float(m.group(1)), float(m.group(2))
+            aspect = vb_w / vb_h
+        else:
+            aspect = 3.2  # fallback
+
+        print(f"\n{variant.upper()} wordmark (aspect {aspect:.3f}):")
         for height in WORDMARK_HEIGHTS:
-            width = int(height * 3.2)  # 3.2:1 aspect ratio
+            width = int(round(height * aspect))
             output_path = WORDMARK_DIR / f"wordmark-{variant}-{height}h.png"
             cairosvg.svg2png(
                 url=str(svg_path),
