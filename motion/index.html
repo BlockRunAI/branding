@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BlockRun Logo Motion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#0F1419;font:15px/1.6 -apple-system,sans-serif}
+.g{display:grid;grid-template-columns:1fr 1fr}.c{position:relative;display:flex;align-items:center;justify-content:center;gap:56px;min-height:420px;padding:72px 32px 40px;flex-wrap:wrap}
+.k{background:#000;color:#fff}.b{border-bottom:1px solid #E3E6E8}.c>p{position:absolute;left:24px;top:18px;margin:0;font-size:14px;opacity:.65}
+@media(max-width:1040px){.g{grid-template-columns:1fr}.c{min-height:300px}}
+</style></head><body>
+<div class="g">
+<div class="c b"><p>Mark, play="loop"</p><blockrun-logo play="loop" style="height:260px"></blockrun-logo></div>
+<div class="c k"><p>Mark on black, play="loop"</p><blockrun-logo play="loop" style="height:260px"></blockrun-logo></div>
+<div class="c b"><p>Wordmark, plays once in view and again on hover (default)</p><blockrun-logo wordmark style="height:min(128px,24vw)"></blockrun-logo></div>
+<div class="c k"><p>Wordmark on black, plays once in view and again on hover (default)</p><blockrun-logo wordmark style="height:min(128px,24vw)"></blockrun-logo></div>
+<div class="c"><p>64, 48 and 40px, play="hover"</p><blockrun-logo wordmark play="hover" style="height:64px"></blockrun-logo><blockrun-logo wordmark play="hover" style="height:48px"></blockrun-logo><blockrun-logo wordmark play="hover" style="height:40px"></blockrun-logo></div>
+<div class="c k"><p>32, 24 and 16px: the simplified logo, still</p><blockrun-logo style="height:32px"></blockrun-logo><blockrun-logo style="height:24px"></blockrun-logo><blockrun-logo style="height:16px"></blockrun-logo></div>
+</div><script src="blockrun-logo-motion.js"></script></body></html>
