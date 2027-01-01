@@ -68,6 +68,12 @@ The animated logo lives in [`motion/`](motion/). **[View the web version →](ht
 
 Leave out `wordmark` for the logo alone. Set the size with CSS `height` and the color with CSS `color`. `play` can be `load` (default), `hover` or `loop`.
 
+## Previous Version (v1)
+
+The earlier Speed Block logo is kept in [`v1/`](v1/) for reference. **[View the v1 brand kit →](https://blockrunai.github.io/branding/v1/)**
+
+`v1/` holds the previous brand kit page and its `svg/`, `png/`, `wordmark/`, `favicon/` and `social/` files. Use the current logo for new work.
+
 ## Usage Guidelines
 
 - **Clear space**: Maintain minimum padding equal to one quarter of the logo's height
