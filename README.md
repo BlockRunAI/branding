@@ -21,34 +21,41 @@ Interactive page with download buttons for all assets.
 
 ## Assets
 
+Every file below is written by `export-png.py` from the three drawings in `index.html` (the logo, the simplified logo for 32px and below, and the logo with the name). To change the logo, change it there and run the script.
+
 ```
-├── svg/                    # Source vector files
-│   ├── logo-primary.svg
-│   ├── logo-white.svg
-│   └── logo-black.svg
+├── svg/                    # Vector files
+│   ├── logo-{black,white,primary}.svg          # The logo ("primary" is the blue one)
+│   ├── logo-small-{black,white,primary}.svg    # Simplified, for 32px and below
+│   └── wordmark-{black,white,primary}.svg      # Logo + name
 │
-├── png/                    # Rasterized logos (16-1024px)
-│   ├── logo-primary-*.png
-│   ├── logo-white-*.png
-│   ├── logo-black-*.png
+├── png/                    # Logos, 16 to 1024px (16 and 32 use the simplified logo)
+│   ├── logo-{black,white,primary}-*.png        # Transparent background
 │   ├── logo-black-on-white-*.png
+│   ├── logo-primary-on-white-*.png
 │   ├── logo-white-on-black-*.png
-│   ├── logo-white-on-blue-*.png
-│   └── logo-primary-on-white-*.png
+│   └── logo-white-on-blue-*.png
 │
-├── favicon/                # Favicons
-│   ├── favicon-16.png
-│   ├── favicon-32.png
-│   ├── favicon-48.png
-│   ├── favicon-180.png
-│   ├── favicon-192.png
-│   ├── favicon-512.png
-│   └── apple-touch-icon.png
+├── wordmark/               # Logo + name, 50 to 400px high
+│   └── wordmark-{black,white,primary}-*h.png
 │
-└── social/                 # Social media assets
-    ├── profile-400.png           # Profile picture (dark)
-    ├── twitter-profile-400.png   # Twitter/X profile
-    └── og-image-1200x630.png     # Open Graph image
+├── favicon/                # Black on transparent (16 and 32 use the simplified logo)
+│   ├── favicon.ico               # 16, 32 and 48 in one file
+│   ├── favicon-{16,32,48,180,192,512}.png
+│   └── apple-touch-icon.png      # 180px, on white (iOS needs an opaque icon)
+│
+└── social/                 # Social media
+    ├── profile-400.png             # Profile picture, dark
+    ├── profile-light-400.png       # Profile picture, light
+    ├── twitter-profile-400.png     # Same as profile-400.png
+    ├── og-image-1200x630.png       # Open Graph image, dark
+    └── og-image-light-1200x630.png # Open Graph image, light
+```
+
+```bash
+pip install cairosvg pillow
+python export-png.py           # write every file
+python export-png.py --check   # say which files no longer match index.html
 ```
 
 ## Logo Motion
