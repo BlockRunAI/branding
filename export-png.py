@@ -155,17 +155,17 @@ def build():
                       append_images=[favicons[16], favicons[32]])
     files["favicon/favicon.ico"] = ico.getvalue()
     # iOS paints a transparent icon on black, which would hide a black logo, so
-    # this one is opaque: the logo at three quarters of the tile, on white.
-    files["favicon/apple-touch-icon.png"] = png_bytes(on_background("mark", BLACK, 180, 180, WHITE, logo=136))
+    # this one is opaque: the logo at seven eighths of the tile, on white.
+    files["favicon/apple-touch-icon.png"] = png_bytes(on_background("mark", BLACK, 180, 180, WHITE, logo=158))
 
     # Social: the page's four presets. profile-400 and twitter-profile-400 keep
     # their v1 names and are the dark profile picture.
-    dark_profile = png_bytes(on_background("mark", WHITE, 400, 400, PURE_BLACK, logo=240))
+    dark_profile = png_bytes(on_background("mark", WHITE, 400, 400, PURE_BLACK, logo=304))
     files["social/profile-400.png"] = dark_profile
     files["social/twitter-profile-400.png"] = dark_profile
-    files["social/profile-light-400.png"] = png_bytes(on_background("mark", BLACK, 400, 400, WHITE, logo=240))
-    files["social/og-image-1200x630.png"] = png_bytes(on_background("mark", WHITE, 1200, 630, PURE_BLACK, logo=300))
-    files["social/og-image-light-1200x630.png"] = png_bytes(on_background("mark", BLACK, 1200, 630, WHITE, logo=300))
+    files["social/profile-light-400.png"] = png_bytes(on_background("mark", BLACK, 400, 400, WHITE, logo=304))
+    files["social/og-image-1200x630.png"] = png_bytes(on_background("mark", WHITE, 1200, 630, PURE_BLACK, logo=400))
+    files["social/og-image-light-1200x630.png"] = png_bytes(on_background("mark", BLACK, 1200, 630, WHITE, logo=400))
 
     return files
 
