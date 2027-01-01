@@ -40,10 +40,10 @@
     build() {
       const root = this.attachShadow({ mode: 'open' });
       const css = document.createElement('style');
-      css.textContent = ':host{display:inline-block;height:48px;line-height:0}:host([hidden]){display:none}svg{display:block;height:100%;width:auto;fill:currentColor}';
+      css.textContent = ':host{display:inline-block;height:48px;line-height:0}:host([hidden]){display:none}svg{display:block;height:100%;width:auto;overflow:visible;fill:currentColor}';
       const word = this.hasAttribute('wordmark');
       this.svg = document.createElementNS(NS, 'svg');
-      this.svg.setAttribute('viewBox', word ? '0 0 3484 1024' : '0 0 1024 1024');
+      this.svg.setAttribute('viewBox', word ? '60 38 3364 948' : '38 38 948 948');
       this.svg.setAttribute('role', 'img');
       this.svg.setAttribute('aria-label', 'BlockRun');
       this.mark = path(MARK);
